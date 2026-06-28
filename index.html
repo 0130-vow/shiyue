@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe5">
+  <meta name="description" content="聚合开放书源，发现并下载合法电子书。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="拾页">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>拾页 · 开放书籍搜索</title>
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="拾页首页">
+      <span class="brand-mark">拾</span>
+      <span>拾页</span>
+    </a>
+    <button id="installBtn" class="quiet-button" hidden>安装应用</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">OPEN BOOK FINDER · 开放书籍搜索</p>
+      <h1>想读什么，<br><em>从这里开始。</em></h1>
+      <p class="intro">搜索公版与开放授权电子书。找到全文就直接保存；暂时没有，也能查看书目与借阅入口。</p>
+
+      <form id="searchForm" class="search-box">
+        <label for="searchInput" class="sr-only">书名、作者或 ISBN</label>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.15A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z"/></svg>
+        <input id="searchInput" name="q" type="search" placeholder="书名、作者或 ISBN" autocomplete="off" required>
+        <button type="submit">开始找书</button>
+      </form>
+      <div class="quick-searches" aria-label="热门搜索">
+        <span>试试</span>
+        <button data-query="鲁迅">鲁迅</button>
+        <button data-query="Jane Austen">Jane Austen</button>
+        <button data-query="Sherlock Holmes">福尔摩斯</button>
+      </div>
+    </section>
+
+    <section id="resultsSection" class="results-section" hidden>
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">SEARCH RESULTS</p>
+          <h2>找到的书</h2>
+        </div>
+        <p id="resultSummary" class="result-summary"></p>
+      </div>
+      <div id="sourceTabs" class="tabs" role="tablist">
+        <button class="active" data-filter="all" role="tab">全部</button>
+        <button data-filter="download" role="tab">可下载</button>
+        <button data-filter="catalog" role="tab">书目</button>
+      </div>
+      <div id="results" class="book-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="emptyState" class="empty-state">
+      <span class="shelf-line"></span>
+      <p>书架还空着，搜一本惦记的书吧。</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>内容来自 Project Gutenberg 与 Open Library。下载前请确认作品在你所在地区属于公版或已获授权。</p>
+    <div><span id="onlineDot" class="status-dot"></span><span id="onlineText">在线</span></div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="installSheet" class="sheet-backdrop" hidden>
+    <section class="install-sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+      <div class="sheet-handle"></div>
+      <button id="closeInstallSheet" class="sheet-close" aria-label="关闭">×</button>
+      <div class="sheet-icon"><img src="./icon-192.png" alt=""></div>
+      <p class="eyebrow">INSTALL ON IOS</p>
+      <h2 id="installTitle">把拾页放到主屏幕</h2>
+      <ol>
+        <li><span>1</span><p>在 Safari 底部点“分享” <strong class="share-symbol">⌑</strong></p></li>
+        <li><span>2</span><p>向下滑，选择“添加到主屏幕”</p></li>
+        <li><span>3</span><p>点右上角“添加”，以后就像 App 一样打开</p></li>
+      </ol>
+      <button id="gotItButton" class="sheet-done">知道了</button>
+    </section>
+  </div>
+
+  <template id="bookCardTemplate">
+    <article class="book-card">
+      <div class="cover-wrap">
+        <img class="cover" alt="" loading="lazy">
+        <div class="cover-placeholder"><span></span></div>
+        <span class="source-badge"></span>
+      </div>
+      <div class="book-info">
+        <p class="book-meta"></p>
+        <h3 class="book-title"></h3>
+        <p class="book-author"></p>
+        <div class="book-actions"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
